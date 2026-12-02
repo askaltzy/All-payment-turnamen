@@ -1,1 +1,0 @@
-# All-payment-turnamen

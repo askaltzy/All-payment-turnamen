@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL PAYMENT</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080808;
+    color: white;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 430px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    padding: 25px 10px 40px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    border: 2px solid white;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    margin: auto auto 25px;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.header h1 {
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.header p {
+    color: #999;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #303030;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 17px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.payment-box {
+    background: #222;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+}
+
+.payment-box p {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.payment-box strong {
+    font-size: 22px;
+}
+
+.qris {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    min-height: 200px;
+    object-fit: contain;
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    margin: 20px auto;
+}
+
+.btn {
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: .2s;
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.white {
+    background: white;
+    color: black;
+}
+
+input[type="file"] {
+    width: 100%;
+    margin: 15px 0;
+    color: #aaa;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    background: #222;
+    color: white;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+.preview {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    display: none;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+.note {
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+    margin: 25px 0;
+}
+
+.footer {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">AP</div>
+        <h1>ALL PAYMENT</h1>
+        <p>Simple • Fast • Secure Payment</p>
+    </div>
+
+    <!-- QRIS -->
+    <div class="card">
+        <h3>01. PEMBAYARAN QRIS</h3>
+
+        <div class="payment-box">
+            <p style="text-align:center">
+                SCAN QRIS DI BAWAH INI
+            </p>
+
+            <img
+                class="qris"
+                src="https://d.uguu.se/McsdayRyjmcp.jpg"
+                alt="QRIS ALL PAYMENT"
+                onerror="this.alt='QRIS gagal dimuat. Klik LIHAT QRIS untuk mencoba membuka gambar.'"
+            >
+
+            <button class="btn white"
+            onclick="window.open('https://d.uguu.se/McsdayRyjmcp.jpg','_blank')">
+                LIHAT QRIS
+            </button>
+        </div>
+    </div>
+
+    <!-- DANA -->
+    <div class="card">
+        <h3>02. PEMBAYARAN DANA</h3>
+
+        <div class="payment-box">
+            <p>NOMOR DANA ADMIN</p>
+            <strong>082346195588</strong>
+        </div>
+
+        <button class="btn white" onclick="copyDana()">
+            SALIN NOMOR DANA
+        </button>
+    </div>
+
+    <!-- INFORMASI -->
+    <div class="card">
+        <h3>03. INFORMASI PEMBAYARAN</h3>
+
+        <div class="payment-box">
+            <p>PEMBAYARAN MELALUI</p>
+            <strong>QRIS / DANA</strong>
+
+            <p style="margin-top:15px">
+                Pastikan nama dan tujuan pembayaran
+                sudah benar sebelum melakukan transfer.
+                jika ada yang mau di tanya silahkan chat https://wa.me/6282346195588
+            </p>
+        </div>
+    </div>
+
+    <!-- BUKTI TRANSFER -->
+    <div class="card">
+        <h3>04. KIRIM BUKTI TRANSFER</h3>
+
+        <p style="font-size:13px;color:#999;margin-bottom:15px">
+            Masukkan nama dan pilih foto bukti pembayaran.
+        </p>
+
+        <input
+            type="text"
+            id="nama"
+            placeholder="Masukkan nama Anda"
+        >
+
+        <input
+            type="file"
+            id="bukti"
+            accept="image/*"
+        >
+
+        <img id="preview" class="preview">
+
+        <button class="btn white" onclick="kirimWA()">
+            KIRIM BUKTI VIA WHATSAPP
+        </button>
+    </div>
+
+    <p class="note">
+        Terima kasih telah melakukan pembayaran.
+    </p>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 ALL PAYMENT
+        <br><br>
+        ALL RIGHTS RESERVED.
+    </div>
+
+</div>
+
+<script>
+
+// NOMOR WHATSAPP ADMIN
+const nomorWA = "6282346195588";
+
+// NOMOR DANA
+const nomorDana = "082346195588";
+
+// SALIN NOMOR DANA
+function copyDana() {
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+        navigator.clipboard.writeText(nomorDana)
+        .then(() => {
+            alert("Nomor DANA berhasil disalin!");
+        })
+        .catch(() => {
+            alert("Nomor DANA: " + nomorDana);
+        });
+
+    } else {
+        alert("Nomor DANA: " + nomorDana);
+    }
+}
+
+// PREVIEW FOTO BUKTI TRANSFER
+document.getElementById("bukti")
+.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (file) {
+
+        if (!file.type.startsWith("image/")) {
+            alert("File harus berupa gambar!");
+            this.value = "";
+            return;
+        }
+
+        const preview = document.getElementById("preview");
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+
+});
+
+// KIRIM WHATSAPP
+function kirimWA() {
+
+    const nama = document.getElementById("nama")
+    .value.trim();
+
+    const file = document.getElementById("bukti")
+    .files[0];
+
+    if (!nama) {
+        alert("Masukkan nama terlebih dahulu!");
+        return;
+    }
+
+    if (!file) {
+        alert("Pilih foto bukti transfer terlebih dahulu!");
+        return;
+    }
+
+    const pesan = encodeURIComponent(
+        "Nih admin bukti tf\n\n" +
+        "Nama: " + nama +
+        "\nSaya sudah melakukan pembayaran. Berikut bukti transfer saya."
+    );
+
+    window.open(
+        "https://wa.me/" + nomorWA + "?text=" + pesan,
+        "_blank"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
